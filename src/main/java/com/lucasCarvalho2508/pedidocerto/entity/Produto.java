@@ -3,10 +3,7 @@ package com.lucasCarvalho2508.pedidocerto.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -25,6 +22,7 @@ total_estoque INTEGER CHECK (total_estoque >= 0) DEFAULT 0 NOT NULL
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @Entity
 @Table(name = "produto")
 public class Produto {
@@ -45,4 +43,7 @@ public class Produto {
     @Min(0)
     private Integer totalEstoque = 0;
 
+    public void adicionarEstoque(Integer quantidade) {
+        this.totalEstoque += quantidade;
+    }
 }
